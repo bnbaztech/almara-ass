@@ -1,0 +1,178 @@
+/*
+  general.css
+  Purpose: shared, project-wide styles split for readability and maintenance.
+
+  Sections:
+  1) Base / Resets: basic box-sizing, html/body defaults
+  2) Layout: page container and global spacing
+  3) Typography / small utilities
+  4) Component styles: cards, grids, buttons used across the site
+  5) Responsive tweaks
+
+  Keep this file focused on site-wide rules; component or page-specific rules
+  should live in their own files (header.css, footer.css, etc.).
+*/
+
+/* -------------------------------
+   1) Base / Resets
+   ------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Core page background and typography */
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  color: #e9eef8;
+  background:
+    radial-gradient(circle at top left, rgba(94, 118, 255, 0.28), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(22, 197, 149, 0.16), transparent 28%),
+    linear-gradient(180deg, #07111f 0%, #0b1729 48%, #09111d 100%);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Inline elements */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* -------------------------------
+   2) Layout
+   ------------------------------- */
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 24px;
+}
+
+/* -------------------------------
+   3) Typography & Labels
+   ------------------------------- */
+.eyebrow,
+.section__label {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.75rem;
+  color: #8fb5ff;
+}
+
+.section__heading h2,
+.card h3,
+.hero h1 {
+  margin: 0;
+  color: #f8fbff;
+  line-height: 1.15;
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.section__heading {
+  margin-bottom: 16px;
+}
+
+.section__heading h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+}
+
+/* -------------------------------
+   4) Components (shared)
+   ------------------------------- */
+.card,
+.skill-card,
+.cert-card,
+.social-link {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 18, 33, 0.78);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.card { padding: 24px; }
+
+.card--wide p { margin: 0 0 14px; color: #c7d3e6; }
+.card--wide p:last-child { margin-bottom: 0; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.skill-card { padding: 18px 20px 20px; }
+
+.skill-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+  margin-bottom: 14px;
+  font-weight: 700;
+  color: #f3f7ff;
+}
+.skill-card__top strong { color: #8fb5ff; }
+
+.progress { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); }
+.progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7c9cff, #57d7c2); }
+
+.opportunities-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 18px; }
+.card h3 { font-size: 1.3rem; margin-bottom: 18px; }
+
+.list-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.list-tags li { padding: 10px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(143, 181, 255, 0.16); color: #dbe6f7; }
+
+.cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cert-card { padding: 18px; }
+.cert-card__icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 14px; background: linear-gradient(145deg, rgba(124, 156, 255, 0.22), rgba(87, 215, 194, 0.18)); color: #9dc1ff; font-size: 1.2rem; }
+.cert-card h4, .cert-card p, .cert-card span { margin: 0; }
+.cert-card h4 { color: #f7fbff; margin-bottom: 8px; font-size: 1.02rem; }
+.cert-card p { color: #c3d0e4; margin-bottom: 10px; }
+.cert-card span { color: #8fb5ff; font-weight: 700; }
+
+.social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.social-link { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.social-link i { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(145deg, rgba(124, 156, 255, 0.22), rgba(87, 215, 194, 0.18)); color: #b8cbff; font-size: 1.1rem; }
+.social-link span { font-weight: 700; color: #f4f7ff; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 14px; border: 1px solid transparent; font-weight: 700; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+.button:hover, .button:focus-visible, .social-link:hover, .social-link:focus-visible, .skill-card:hover, .card:hover, .cert-card:hover { transform: translateY(-4px); }
+.button--primary { background: linear-gradient(135deg, #7c9cff, #57d7c2); color: #08111f; box-shadow: 0 12px 30px rgba(87, 215, 194, 0.24); }
+.button--secondary { border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: #f4f7ff; }
+
+.button:focus-visible, .social-link:focus-visible { outline: 2px solid #57d7c2; outline-offset: 3px; }
+
+/* -------------------------------
+   5) Responsive tweaks
+   ------------------------------- */
+@media (max-width: 960px) {
+  .hero,
+  .opportunities-grid { grid-template-columns: 1fr; }
+
+  .hero__visual { order: -1; }
+
+  .social-grid, .cert-grid, .skills-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-shell { width: min(100% - 20px, 1180px); padding-top: 18px; }
+
+  .hero, .card, .skill-card, .cert-card, .social-link, .footer { border-radius: 18px; }
+
+  .hero { padding: 20px; }
+
+  .profile-card__image { width: 180px; }
+
+  .profile-card__image span { width: 138px; font-size: 3.2rem; }
+
+  .hero__tagline { font-size: 0.95rem; }
+}

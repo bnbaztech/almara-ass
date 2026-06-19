@@ -1,0 +1,72 @@
+/*
+  header.css
+  Purpose: styles related only to the top of the page (hero / header).
+
+  Keep header-specific rules here so the section can be easily maintained
+  without touching global component styles in `general.css`.
+*/
+
+/* Hero container - two-column layout: content + visual */
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(15, 24, 44, 0.92), rgba(12, 20, 36, 0.72));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+/* Decorative glow used behind the hero (non-interactive) */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: auto -120px -150px auto;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(76, 125, 255, 0.34), transparent 65%);
+  pointer-events: none;
+}
+
+/* Headline sizing and spacing - responsive via clamp in general.css */
+.hero h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); margin-bottom: 16px; }
+
+.hero__intro { max-width: 62ch; margin: 0 0 14px; color: #c8d4e8; font-size: 1.06rem; }
+
+/* Tagline pill style */
+.hero__tagline {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  padding: 12px 16px; border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: #ebf1fb; font-weight: 600;
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.hero__visual { display: grid; place-items: center; }
+
+/* Profile card inside the hero (avatar + meta) */
+.profile-card {
+  width: min(100%, 360px); padding: 24px; border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.profile-card__image {
+  width: 220px; aspect-ratio: 1; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #20355f, #122137 60%, #1b3358); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.profile-card__image span {
+  width: 170px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, rgba(124, 156, 255, 0.95), rgba(87, 215, 194, 0.85));
+  color: #08111f; font-size: 4.25rem; font-weight: 800; letter-spacing: 0.05em;
+}
+
+.profile-card__meta h2 { margin: 0; color: #f8fbff; font-size: 1.4rem; }
+.profile-card__meta p { margin: 6px 0 0; color: #aab9d3; }
+
+/* Small note: header.css intentionally contains only rules used by the hero/header */

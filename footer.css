@@ -1,0 +1,16 @@
+/*
+  footer.css
+  Purpose: footer-only styles. Keep minimal and focused for easy theming.
+*/
+.footer {
+  margin-top: 28px;
+  padding: 18px 20px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 18, 33, 0.72);
+  color: #9eb0ca;
+}
+
+/* Add small utility here if you want to change footer layout later
+   e.g. .footer--compact { padding: 12px 14px; } */
